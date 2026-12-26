@@ -50,7 +50,7 @@
     }
     h1 span { color: var(--green); }
 
-    .intro { margin: 1.5rem 0 2rem; max-width: 36rem; font-size: 1.25rem; color: var(--soft); text-wrap: pretty; }
+    .intro { display: grid; gap: 0.75rem; margin: 1.5rem 0 2rem; max-width: 36rem; font-size: 1.25rem; color: var(--soft); text-wrap: pretty; }
 
     a { color: inherit; text-decoration: none; }
     a:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
@@ -103,7 +103,10 @@
 <body>
   <main>
     <h1>Andrew <span>Herrick</span></h1>
-    <p class="intro">I'm a software engineer and technical leader working with C#, .NET, Azure and AI. I manage a product and engineering team at Avanade, and build my own apps on the side.</p>
+    <div class="intro">
+      <p>I'm a software engineer and technical leader working with C#, .NET, Azure and AI. I manage a product and engineering team at Avanade, and build my own apps on the side.</p>
+      <p>Off the clock: running, sports, and way too many Seinfeld and Office quotes.</p>
+    </div>
 
     <nav class="links" aria-label="Résumé and profiles">
       <a class="resume" href="/resume.pdf">Résumé</a>
