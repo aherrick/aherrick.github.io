@@ -1,4 +1,5 @@
-/* Shared by the home page, the README and the 404 page. Same colors as domicilecloud.solutions. */
+/* Shared by the home page, the README and the 404 page. Same colors as domicilecloud.solutions.
+   Browsers keep this file for 10 minutes, so when it changes, bump ?v= in all three pages. Otherwise a new page can load with the old styles. */
 :root {
   color-scheme: light dark;
   --bg: light-dark(#f8fafc, #0f172a);
