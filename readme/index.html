@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andrew Herrick's README</title>
+  <meta name="description" content="A README for a human. Robots welcome.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8fafc">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f172a">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://andrewherrick.com/readme/">
+  <meta property="og:title" content="Andrew Herrick's README">
+  <meta property="og:description" content="A README for a human. Robots welcome.">
+  <meta property="og:image" content="https://andrewherrick.com/me.jpg">
+  <link rel="canonical" href="https://andrewherrick.com/readme/">
+  <link rel="icon" href="/icon.png">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .home { color: var(--soft); }
+    .home:hover { color: var(--green); }
+
+    .file { margin: 1rem 0 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 1.25rem; }
+    .file header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.75rem 0.75rem 0.75rem 1.5rem; border-bottom: 1px solid var(--line); font: 600 1rem ui-monospace, Consolas, monospace; }
+
+    .view { display: flex; padding: 0.25rem; border: 1px solid var(--line); border-radius: 0.875rem; font: 650 1rem/1.6 system-ui, sans-serif; }
+    .view label { padding: 0.25rem 0.875rem; border-radius: 0.625rem; color: var(--soft); cursor: pointer; }
+    .view label:has(:checked) { background: var(--green); color: var(--on-green); }
+    .view label:has(:focus-visible) { outline: 3px solid var(--green); outline-offset: 3px; }
+    .view input { position: absolute; appearance: none; outline: none; }
+
+    .human, pre { padding: 1.75rem 1.5rem 2rem; }
+    .human { color: var(--soft); }
+    .human a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+    h1, h2 { color: var(--text); letter-spacing: -0.025em; line-height: 1.2; }
+    h1 { margin-bottom: 0.5rem; font-size: 2.5rem; font-weight: 800; }
+    h2 { margin: 2rem 0 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--line); font-size: 1.375rem; }
+    ul { padding-left: 1.25rem; }
+    li::marker { color: var(--green); }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; padding: 0; list-style: none; font-size: 0.875rem; font-weight: 650; }
+    .badges li { display: flex; gap: 0.625rem; padding-right: 0.625rem; overflow: hidden; background: var(--green); border-radius: 0.375rem; color: var(--on-green); }
+    .badges span { padding: 0 0.625rem; background: var(--line); color: var(--text); }
+
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 1rem/1.6 ui-monospace, Consolas, monospace; }
+
+    main:has([value="robot"]:checked) .human,
+    main:has([value="human"]:checked) .robot { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="home" href="/">← Home</a>
+
+    <article class="file">
+      <header>
+        README.md
+        <fieldset class="view" aria-label="Who's reading?">
+          <label><input type="radio" name="view" value="human" checked>Human</label>
+          <label><input type="radio" name="view" value="robot">Robot</label>
+        </fieldset>
+      </header>
+
+      <div class="human">
+        <h1>Andrew Herrick</h1>
+        <p>Software engineer and technical leader. Also available as a person.</p>
+        <ul class="badges">
+          <li><span>build:</span> passing</li>
+          <li><span>editor:</span> VS Code for life</li>
+          <li><span>AI:</span> Claude</li>
+          <li><span>backup AI:</span> ChatGPT</li>
+        </ul>
+
+        <h2>Features</h2>
+        <ul>
+          <li>Manages a product and engineering team at Avanade</li>
+          <li>Builds apps on the side, all living at <a href="https://domicilecloud.solutions/">Domicile Cloud Solutions</a></li>
+        </ul>
+
+        <h2>Requirements</h2>
+        <p>C#, .NET, Azure, AI, and somewhere to run.</p>
+
+        <h2>Dev setup</h2>
+        <p>I built two tools to manage all my local dev:</p>
+        <ul>
+          <li><a href="https://github.com/aherrick/Herrick.Dev">Herrick.Dev</a>, a dashboard for my apps, sites and spending</li>
+          <li><a href="https://github.com/aherrick/Herrick.AI">Herrick.AI</a>, one client for all my AI plans. When one runs out, the next takes over</li>
+        </ul>
+
+        <h2>Known issues</h2>
+        <ul>
+          <li>Replies in Seinfeld and Office quotes (won't fix)</li>
+          <li>Keeps shipping side projects</li>
+        </ul>
+
+        <h2>Support</h2>
+        <p><a href="mailto:aj@andrewherrick.com">Email me</a> or find me on <a href="https://www.linkedin.com/in/aherrick">LinkedIn</a>. Quotes welcome.</p>
+      </div>
+
+      <pre class="robot"></pre>
+    </article>
+
+    <nav class="links robot" aria-label="Ask an AI about me">
+      <a class="wide primary" href="https://claude.ai/new?q=Read%20https%3A%2F%2Fandrewherrick.com%2Freadme%2F%20and%20introduce%20me%20to%20Andrew%20Herrick.">Ask Claude about me</a>
+      <a class="wide" href="https://chatgpt.com/?hints=search&amp;q=Read%20https%3A%2F%2Fandrewherrick.com%2Freadme%2F%20and%20introduce%20me%20to%20Andrew%20Herrick.">Ask ChatGPT, my backup</a>
+    </nav>
+  </main>
+
+  <script>
+    // The robot view is built from the human one, so there's only one README to edit.
+    const marks = { H1: '# ', H2: '\n## ', LI: '- ', P: '' };
+    const lines = [...document.querySelectorAll('.human :is(h1, h2, p, li)')].map(el => {
+      const copy = el.cloneNode(true);
+      copy.querySelectorAll('a').forEach(a => a.replaceWith(`[${a.textContent}](${a.href})`));
+      return marks[el.tagName] + copy.textContent;
+    });
+    document.querySelector('pre').textContent = ['<!-- Hello, robot. Same README, fewer pixels. -->', ...lines].join('\n');
+  </script>
+</body>
+</html>
