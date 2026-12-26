@@ -1,23 +1,140 @@
----
-layout: default
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andrew Herrick</title>
+  <meta name="description" content="Software engineer and technical leader. C#, .NET, Azure and AI.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8fafc">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f172a">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://andrewherrick.com/">
+  <meta property="og:title" content="Andrew Herrick">
+  <meta property="og:description" content="Software engineer and technical leader. C#, .NET, Azure and AI.">
+  <meta property="og:image" content="https://andrewherrick.com/icon.png">
+  <link rel="canonical" href="https://andrewherrick.com/">
+  <link rel="icon" href="/icon.png">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <style>
+    /* Same colors as domicilecloud.solutions. */
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f8fafc, #0f172a);
+      --surface: light-dark(#ffffff, #1e293b);
+      --line: light-dark(#e2e8f0, #334155);
+      --text: light-dark(#0f172a, #f1f5f9);
+      --soft: light-dark(#475569, #a3b1c6);
+      --green: light-dark(#166534, #4ade80);
+      --on-green: light-dark(#ffffff, #052e16);
+    }
 
-<div class="home">
+    * { box-sizing: border-box; margin: 0; }
 
-  <h1 class="page-heading">Posts</h1>
+    body {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: minmax(0, 44rem);
+      align-content: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+      background: var(--bg);
+      color: var(--text);
+      font: 1.125rem/1.6 system-ui, sans-serif;
+    }
 
-  <ul class="post-list">
-    {% for post in site.posts %}
-      <li>
-        <span class="post-meta">{{ post.date | date: "%b %-d, %Y" }}</span>
+    h1 {
+      font-size: clamp(4rem, 11vw, 5.75rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.045em;
+    }
+    h1 span { color: var(--green); }
 
-        <h2>
-          <a class="post-link" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
-        </h2>
-      </li>
-    {% endfor %}
-  </ul>
+    .intro { margin: 1.5rem 0 2rem; max-width: 36rem; font-size: 1.25rem; color: var(--soft); text-wrap: pretty; }
 
-  <p class="rss-subscribe">subscribe <a href="{{ "/feed.xml" | prepend: site.baseurl }}">via RSS</a></p>
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 
-</div>
+    .links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .links a {
+      display: grid;
+      place-items: center;
+      width: 3.25rem;
+      height: 3.25rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 0.875rem;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .links a:hover { border-color: var(--green); color: var(--green); }
+    .links .resume { width: auto; padding: 0 1.5rem; background: var(--green); border-color: var(--green); color: var(--on-green); font-weight: 650; }
+    .links .resume:hover { color: var(--on-green); opacity: 0.9; }
+    svg { width: 1.375rem; height: 1.375rem; fill: currentColor; }
+
+    .domicile {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.25rem 1.25rem;
+      align-items: center;
+      margin-top: 3rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 1.25rem;
+      transition: border-color 0.15s;
+    }
+    .domicile:hover { border-color: var(--green); }
+    .domicile > img { width: 5.5rem; height: 5.5rem; }
+    .domicile h2 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.015em; }
+    .domicile h2 span { color: var(--green); }
+    .domicile p { font-size: 1rem; line-height: 1.5; color: var(--soft); }
+    .apps { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+    .apps img { width: 2.25rem; min-width: 0; aspect-ratio: 1; border-radius: 0.5rem; }
+
+    @media (max-width: 30rem) {
+      .links a { flex: 1; }
+      .links .resume { flex-basis: 100%; }
+      .domicile { grid-template-columns: minmax(0, 1fr); }
+      .domicile > img { width: 4.5rem; height: 4.5rem; }
+      .apps { gap: 0.375rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Andrew <span>Herrick</span></h1>
+    <p class="intro">I build software with C#, .NET, Azure and, lately, a lot of AI. By day I manage a technical product and engineering team at Avanade. The rest of the time I make my own apps.</p>
+
+    <nav class="links" aria-label="Résumé and profiles">
+      <a class="resume" href="/resume.pdf">Résumé</a>
+      <a href="https://github.com/aherrick" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.11-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+      <a href="https://www.linkedin.com/in/aherrick" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+      <a href="https://x.com/andrew_herrick" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg></a>
+      <a href="https://www.facebook.com/andrew.herrick" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.45 18.63.07 12 .07S0 5.45 0 12.07c0 5.99 4.39 10.95 10.13 11.86v-8.39H7.08v-3.47h3.05V9.43c0-3.01 1.79-4.67 4.53-4.67 1.31 0 2.69.23 2.69.23v2.95h-1.52c-1.49 0-1.95.93-1.95 1.88v2.25h3.32l-.53 3.47h-2.79v8.39C19.61 23.02 24 18.06 24 12.07Z"/></svg></a>
+      <a href="mailto:aj@andrewherrick.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19A1.5 1.5 0 0 1 23 5.5v.6l-11 6.9L1 6.1v-.6A1.5 1.5 0 0 1 2.5 4ZM1 8.46V18.5A1.5 1.5 0 0 0 2.5 20h19a1.5 1.5 0 0 0 1.5-1.5V8.46l-11 6.9-11-6.9Z"/></svg></a>
+    </nav>
+
+    <a class="domicile" href="https://domicilecloud.solutions/">
+      <img src="https://domicilecloud.solutions/img/domcloud.svg" alt="" width="88" height="88">
+      <div>
+        <h2>Domicile Cloud Solutions <span>→</span></h2>
+        <p>Where my apps live.</p>
+        <!-- Straight from Domicile, so a new icon there shows up here too. -->
+        <div class="apps">
+          <img src="https://domicilecloud.solutions/img/cellar-icon.png" alt="Cellar" title="Cellar">
+          <img src="https://domicilecloud.solutions/img/dailyq-icon.png" alt="DailyQ" title="DailyQ">
+          <img src="https://domicilecloud.solutions/img/andytv-icon.png" alt="AndyTV" title="AndyTV">
+          <img src="https://domicilecloud.solutions/img/reelrecipe-icon.png" alt="Reel Recipe" title="Reel Recipe">
+          <img src="https://domicilecloud.solutions/img/geistlife-icon.png" alt="GeistLife" title="GeistLife">
+          <img src="https://domicilecloud.solutions/img/alltimeqb-icon.png" alt="All-Time QB" title="All-Time QB">
+          <img src="https://domicilecloud.solutions/img/andyfx-icon.png" alt="AndyFX" title="AndyFX">
+        </div>
+      </div>
+    </a>
+  </main>
+
+  <!-- Holiday effects, my own: https://andrewherrick.com/andy-fx/ -->
+  <script src="https://cdn.jsdelivr.net/gh/aherrick/andy-fx@1/andy-fx.min.js"></script>
+  <script>new AndyFX({ intensity: 'subtle' }).start();</script>
+</body>
+</html>
