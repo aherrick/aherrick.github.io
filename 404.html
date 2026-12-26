@@ -61,12 +61,25 @@
   </main>
 
   <script>
-    // Add more quotes here. The page picks one at random, and its show decides the look. \n starts a new speaker.
+    // Add more quotes here. The page picks one at random, and its show decides the look.
+    // \n starts a new speaker. A line that starts with [ is a stage direction, so it gets no quote marks.
     const quotes = [
       { show: 'seinfeld', by: 'Elaine', text: 'Benes. My last name is Benes, you jackass.' },
       { show: 'seinfeld', by: 'Kramer and the bartender', text: "I'll have a brewski, Charlie.\nThe name's Mitch." },
+      { show: 'seinfeld', by: 'Crazy Joe Davola', text: "[spits]\nI have a hair on my tongue. I can't get it off. You know how much I hate that? Of course you do—you put it there." },
+      { show: 'seinfeld', by: 'Kramer', text: "Why don't you just tell me the name of the movie you've selected?" },
+      { show: 'seinfeld', by: 'Frank Costanza', text: "Jerry, it's Frank Costanza. Mr. Steinbrenner's here. George is dead. Call me back." },
+      { show: 'seinfeld', by: 'Kramer and Leland', text: "But I don't even really work here.\nThat's what makes this so difficult." },
+      { show: 'seinfeld', by: 'George Costanza', text: "Nobody tells me it's them, not me. If it's anybody, it's me." },
+      { show: 'seinfeld', by: 'Lieutenant Bookman', text: 'Well, I got a flash for you, joy-boy. Party time is over.' },
+      { show: 'seinfeld', by: 'Mr. Ross and Frank Costanza', text: "They're all chickens. The rooster has sex with all of them.\nThat's perverse." },
       { show: 'office', by: 'Michael', text: 'Cool, cool. Box it up.' },
-      { show: 'office', by: 'Michael', text: "I love inside jokes. I'd love to be a part of one someday." }
+      { show: 'office', by: 'Michael', text: "I love inside jokes. I'd love to be a part of one someday." },
+      { show: 'office', by: 'Michael', text: 'This is an environment of welcoming and you should just get the hell out of here.' },
+      { show: 'office', by: 'Creed', text: "You're not real, man!" },
+      { show: 'office', by: 'Creed', text: "If I can't scuba, then what's this all been about? What am I working toward?" },
+      { show: 'office', by: 'Andy', text: 'Sorry I annoyed you with my friendship.' },
+      { show: 'office', by: 'Dwight and Stanley', text: "What's the ratio of Stanley Nickels to Schrute Bucks?\nThe same as the ratio of unicorns to leprechauns." }
     ];
 
     const shows = {
@@ -86,7 +99,7 @@
       fill('.top span', show.label);
       fill('h1', show.title);
       fill('.note', show.note);
-      fill('blockquote', current.text.replace(/^.*$/gm, '“$&”'));
+      fill('blockquote', current.text.replace(/^[^[].*$/gm, '“$&”'));
       fill('figcaption', `${current.by}, ${show.name}`);
     }
 
