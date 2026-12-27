@@ -53,8 +53,20 @@ nav a:hover, nav a[aria-current] { color: var(--text); }
 
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; padding-bottom: 72px; }
 .steps h2 { grid-column: 1 / -1; }
-.steps .phone { width: min(260px, 100%); margin: 0 0 28px; border-width: 7px; border-radius: 42px; box-shadow: 0 0 0 2px #4b3f70; }
-.steps p { max-width: 20em; margin: 0; color: var(--text-secondary); }
+.steps > div { display: flex; flex-direction: column; }
+.steps p { margin: 0; color: var(--text-secondary); }
+/* A close-up of one part of the app. It comes after the text on phones, and above it on wider screens. */
+.detail { order: -1; width: 100%; height: auto; aspect-ratio: 10 / 9; margin-bottom: 24px; object-fit: cover; background: #1f1f1f; border: 2px solid #4b3f70; border-radius: 28px; }
+
+/* The chat, drawn like the app's: Views/RecordingDetailPage.xaml. */
+.chat { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 16px; color: #fff; font-size: 15px; line-height: 1.35; }
+.chat b { text-align: center; font-size: 16px; }
+.chat .question, .chat .answer { max-width: 88%; padding: 9px 12px; border-radius: 12px; }
+.chat .question { align-self: flex-end; background: #2b0b98; }
+.chat .answer { background: #161b22; border: 1px solid #30363d; }
+.chat small { display: block; margin: 0 0 3px 4px; font-size: 12px; font-weight: 700; }
+.chat .entry { display: flex; align-items: center; justify-content: space-between; padding: 5px 5px 5px 16px; background: #161b22; border: 1px solid #30363d; border-radius: 20px; }
+.chat svg { width: 32px; height: 32px; padding: 8px; background: var(--lavender); border-radius: 50%; }
 
 .extras { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 48px; margin: 0 0 88px; }
 .extras dt { font-weight: 600; }
@@ -73,9 +85,18 @@ nav a:hover, nav a[aria-current] { color: var(--text); }
 footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: 24px 40px; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 15px; }
 footer nav { gap: 20px; }
 
+/* Three columns get too narrow here, so each feature becomes a row. */
+@media (min-width: 761px) and (max-width: 960px) {
+  .steps { grid-template-columns: 1fr; }
+  .steps > div { display: grid; grid-template-columns: 1fr 340px; grid-template-rows: 1fr 1fr; column-gap: 40px; }
+  .steps h3 { align-self: end; }
+  .detail { grid-area: 1 / 2 / 3 / 3; margin: 0; }
+}
+
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; gap: 40px; padding-block: 24px 64px; }
   .steps, .extras { grid-template-columns: 1fr; }
   .steps { gap: 48px; padding-bottom: 56px; }
+  .detail { order: 0; margin: 20px 0 0; }
   .extras { margin-bottom: 64px; }
 }
