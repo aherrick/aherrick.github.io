@@ -33,7 +33,7 @@ p { margin: 0 0 16px; }
 
 header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: 24px; }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--text); font-size: 22px; font-weight: 700; text-decoration: none; }
-.brand img { width: 44px; height: auto; border-radius: 10px; }
+.brand img { width: 44px; height: auto; }
 nav { display: flex; gap: 24px; }
 nav a { display: inline-block; padding-block: 8px; color: var(--text-secondary); text-decoration: none; }
 nav a:hover, nav a[aria-current] { color: var(--text); }

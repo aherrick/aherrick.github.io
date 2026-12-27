@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="160" height="96" viewBox="0 0 160 96">
-  <defs>
-    <linearGradient id="pill" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#80E4AC"/>
-      <stop offset="1" stop-color="#36B981"/>
-    </linearGradient>
-  </defs>
-  <rect x="4" y="6" width="152" height="84" rx="42" fill="url(#pill)"/>
-  <circle cx="114" cy="48" r="34" fill="#0B2724"/>
-  <polyline points="98,48 109,59 130,38" fill="none" stroke="#80E4AC" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 200 200"><title>DryMode</title><defs><linearGradient id="mint" x2="0.22" y2="1"><stop stop-color="#77ffc7"/><stop offset="1" stop-color="#00bd92"/></linearGradient></defs><rect fill="url(#mint)" x="10" y="51" width="180" height="98" rx="49"/><circle fill="#063646" cx="141" cy="100" r="41"/><path fill="none" stroke="url(#mint)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" d="M121 101L134 114L161 86"/></svg>
