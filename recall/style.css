@@ -40,7 +40,9 @@ nav a:hover, nav a[aria-current] { color: var(--text); }
 
 .hero { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 48px; padding-block: 32px 88px; }
 .lead { max-width: 30em; color: var(--text-secondary); font-size: 20px; }
-.status { color: var(--lavender); font-weight: 600; }
+.store { display: block; width: fit-content; margin-top: 28px; }
+.store img { display: block; }
+.requires { margin: 10px 0 0; color: var(--text-secondary); font-size: 15px; }
 .phone {
   display: block;
   width: min(330px, 84%);
