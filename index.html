@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400..700;1,400&family=Lora:ital@1&display=swap">
-  <link rel="stylesheet" href="/style.css?v=3">
+  <link rel="stylesheet" href="/style.css?v=4">
   <style>
     header { display: flex; align-items: center; gap: 1.625rem; }
     .me { flex-shrink: 0; width: 7.25rem; height: 7.25rem; padding: 2px; background: none; border: 2px solid var(--green); border-radius: 50%; cursor: pointer; transition: scale 0.15s; }
@@ -154,6 +154,18 @@
     </a>
   </main>
 
+  <footer>
+    <div class="maker">
+      <img src="https://domicilecloud.solutions/favicon.svg" alt="" width="36" height="36">
+      <div>
+        <a href="https://domicilecloud.solutions/" target="_blank" rel="noopener">Domicile Cloud Solutions LLC</a>
+        <p>Built with ❤️ by <a href="https://x.com/andrew_herrick" target="_blank" rel="noopener">@andrew_herrick</a></p>
+      </div>
+    </div>
+    <span>© <span class="year">2027</span></span>
+  </footer>
+
+  <script>document.querySelector('.year').textContent = new Date().getFullYear();</script>
   <script src="/quotes.js"></script>
   <script>
     // Short enough to fit, and every quote gets a turn before any of them comes back.

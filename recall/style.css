@@ -11,6 +11,9 @@
 * { box-sizing: border-box; }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
   margin: 0;
   background: var(--background);
   color: var(--text);
@@ -21,6 +24,7 @@ header, main, footer {
   width: min(1080px, 100% - 40px);
   margin-inline: auto;
 }
+main { flex: 1; } /* Keeps the footer at the bottom of a short page */
 
 a { color: var(--lavender); text-underline-offset: 3px; }
 a:focus-visible { outline: 2px solid var(--lavender); outline-offset: 4px; border-radius: 4px; }
@@ -84,8 +88,14 @@ nav a:hover, nav a[aria-current] { color: var(--text); }
 .document h2 { font-size: 22px; margin-top: 36px; }
 .document p { color: var(--text-secondary); }
 
-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: 24px 40px; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 15px; }
-footer nav { gap: 20px; }
+/* The same footer as domicilecloud.solutions, in this site's colors. */
+footer { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; padding-block: 28px; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 14px; line-height: 20px; }
+footer nav { align-items: center; gap: 20px; margin-block: -8px; } /* Takes back the space the links' padding adds */
+.maker { display: flex; align-items: center; gap: 12px; }
+.maker p { margin: 0; }
+.maker a { text-decoration: none; }
+.maker a:hover { text-decoration: underline; }
+.maker div > a { color: var(--text); font-weight: 600; }
 
 /* Three columns get too narrow here, so each feature becomes a row. */
 @media (min-width: 761px) and (max-width: 960px) {
@@ -101,4 +111,5 @@ footer nav { gap: 20px; }
   .steps { gap: 48px; padding-bottom: 56px; }
   .detail { order: 0; margin: 20px 0 0; }
   .extras { margin-bottom: 64px; }
+  footer, .maker { flex-direction: column; text-align: center; }
 }

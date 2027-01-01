@@ -10,7 +10,7 @@
   <link rel="icon" href="/ourroost/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/ourroost/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/ourroost/icon.png">
-  <link rel="stylesheet" href="/ourroost/style.css?v=3">
+  <link rel="stylesheet" href="/ourroost/style.css?v=4">
 </head>
 <body>
   <header>
@@ -42,12 +42,21 @@
   </main>
 
   <footer>
-    <span>© 2026 <a href="https://domicilecloud.solutions/">Domicile Cloud Solutions LLC</a></span>
+    <div class="maker">
+      <img src="https://domicilecloud.solutions/favicon.svg" alt="" width="36" height="36">
+      <div>
+        <a href="https://domicilecloud.solutions/" target="_blank" rel="noopener">Domicile Cloud Solutions LLC</a>
+        <p>Built with ❤️ by <a href="https://x.com/andrew_herrick" target="_blank" rel="noopener">@andrew_herrick</a></p>
+      </div>
+    </div>
     <nav aria-label="Footer">
       <a href="/ourroost/support/">Support</a>
       <a href="/ourroost/privacy/">Privacy</a>
       <a href="/ourroost/terms/">Terms</a>
+      <span>© <span class="year">2027</span></span>
     </nav>
   </footer>
+
+  <script>document.querySelector('.year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
