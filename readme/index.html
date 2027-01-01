@@ -16,7 +16,10 @@
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/icon.png">
-  <link rel="stylesheet" href="/style.css?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400..700;1,400&display=swap">
+  <link rel="stylesheet" href="/style.css?v=3">
   <style>
     .home { color: var(--soft); }
     .home:hover { color: var(--green); }
@@ -24,7 +27,7 @@
     .file { margin: 1rem 0 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 1.25rem; }
     .file header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.75rem 0.75rem 0.75rem 1.5rem; border-bottom: 1px solid var(--line); font: 600 1rem ui-monospace, Consolas, monospace; }
 
-    .view { display: flex; padding: 0.25rem; border: 1px solid var(--line); border-radius: 0.875rem; font: 650 1rem/1.6 system-ui, sans-serif; }
+    .view { display: flex; padding: 0.25rem; border: 1px solid var(--line); border-radius: 0.875rem; font: 650 1rem/1.6 var(--font); }
     .view label { padding: 0.25rem 0.875rem; border-radius: 0.625rem; color: var(--soft); cursor: pointer; }
     .view label:has(:checked) { background: var(--green); color: var(--on-green); }
     .view label:has(:focus-visible) { outline: 3px solid var(--green); outline-offset: 3px; }
@@ -48,7 +51,7 @@
     .human .wontfix { padding: 0.125rem 0.5rem; background: var(--line); border-radius: 0.375rem; font: 0.875rem ui-monospace, Consolas, monospace; text-decoration: none; }
     .wontfix:is(:hover, :focus-visible)::after { content: " #404"; }
 
-    .copy { display: flex; gap: 0.5rem; margin: 1.25rem 1.5rem 0 auto; padding: 0.375rem 1rem; background: none; border: 1px solid var(--line); border-radius: 0.875rem; color: var(--green); font: 650 1rem/1.6 system-ui, sans-serif; cursor: pointer; }
+    .copy { display: flex; gap: 0.5rem; margin: 1.25rem 1.5rem 0 auto; padding: 0.375rem 1rem; background: none; border: 1px solid var(--line); border-radius: 0.875rem; color: var(--green); font: 650 1rem/1.6 var(--font); cursor: pointer; }
     .copy:hover { border-color: var(--green); }
 
     pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 1rem/1.6 ui-monospace, Consolas, monospace; }
@@ -117,8 +120,8 @@
     </article>
 
     <nav class="links robot" aria-label="Ask an AI about me">
-      <a class="wide primary" href="https://claude.ai/new?q=Read%20https%3A%2F%2Fandrewherrick.com%2Freadme%2F%20and%20introduce%20me%20to%20Andrew%20Herrick.">Ask Claude about me</a>
-      <a class="wide" href="https://chatgpt.com/?hints=search&amp;q=Read%20https%3A%2F%2Fandrewherrick.com%2Freadme%2F%20and%20introduce%20me%20to%20Andrew%20Herrick.">Ask ChatGPT, my backup</a>
+      <a class="button primary" href="https://claude.ai/new?q=Read%20https%3A%2F%2Fandrewherrick.com%2Freadme%2F%20and%20introduce%20me%20to%20Andrew%20Herrick.">Ask Claude about me</a>
+      <a class="button" href="https://chatgpt.com/?hints=search&amp;q=Read%20https%3A%2F%2Fandrewherrick.com%2Freadme%2F%20and%20introduce%20me%20to%20Andrew%20Herrick.">Ask ChatGPT, my backup</a>
     </nav>
   </main>
 

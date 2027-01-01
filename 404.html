@@ -6,7 +6,10 @@
   <title>Page not found | Andrew Herrick</title>
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
-  <link rel="stylesheet" href="/style.css?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="/style.css?v=3">
   <style>
     /* Each show swaps the site's colors for its own: a diner check for Seinfeld, a memo for The Office. */
     [data-show="seinfeld"] {
@@ -56,94 +59,13 @@
       <figcaption></figcaption>
     </figure>
     <nav class="links">
-      <a class="wide primary" href="/">Take me home</a>
-      <button class="wide" type="button">Another one</button>
+      <a class="button primary" href="/">Take me home</a>
+      <button class="button" type="button">Another one</button>
     </nav>
   </main>
 
+  <script src="/quotes.js"></script>
   <script>
-    // Add more quotes here. The page picks one at random, and its show decides the look.
-    // \n starts a new speaker. A line that starts with [ is a stage direction, so it gets no quote marks.
-    // A line can start with a one-word name, like Jerry: and the name stays outside the quote marks.
-    const quotes = [
-      { show: 'seinfeld', by: 'Elaine', text: 'Benes. My last name is Benes, you jackass.' },
-      { show: 'seinfeld', by: 'Kramer and the bartender', text: "I'll have a brewski, Charlie.\nThe name's Mitch." },
-      { show: 'seinfeld', by: 'Crazy Joe Davola', text: "[spits]\nI have a hair on my tongue. I can't get it off. You know how much I hate that? Of course you do—you put it there." },
-      { show: 'seinfeld', by: 'Kramer', text: "Why don't you just tell me the name of the movie you've selected?" },
-      { show: 'seinfeld', by: 'Frank Costanza', text: "Jerry, it's Frank Costanza. Mr. Steinbrenner's here. George is dead. Call me back." },
-      { show: 'seinfeld', by: 'Kramer and Leland', text: "But I don't even really work here.\nThat's what makes this so difficult." },
-      { show: 'seinfeld', by: 'George Costanza', text: "Nobody tells me it's them, not me. If it's anybody, it's me." },
-      { show: 'seinfeld', by: 'Lieutenant Bookman', text: 'Well, I got a flash for you, joy-boy. Party time is over.' },
-      { show: 'seinfeld', by: 'Mr. Ross and Frank Costanza', text: "They're all chickens. The rooster has sex with all of them.\nThat's perverse." },
-      { show: 'seinfeld', by: 'Jerry', text: "Poppie's a little sloppy." },
-      { show: 'seinfeld', by: 'George\'s answering machine', text: "Believe it or not, George isn't at home. Please leave a message at the beep. I must be out, or I'd pick up the phone. Where could I be?" },
-      { show: 'seinfeld', by: 'George Costanza', text: "You know, we're living in a society!" },
-      { show: 'seinfeld', by: 'Frank Costanza', text: "I got a lot of problems with you people!" },
-      { show: 'seinfeld', by: 'Kramer', text: "Well, here's to feeling good all the time." },
-      { show: 'seinfeld', by: 'Frank Costanza and Elaine', text: "My George isn't clever enough to hatch a scheme like this.\nYou got that right.\nWhat the hell does that mean?" },
-      { show: 'seinfeld', by: 'Jerry and Kramer', text: "There's a street gang named after President Martin Van Buren?\nOh yeah, and they're just as mean as he was!" },
-      { show: 'seinfeld', by: 'Elaine and Jerry', text: "Why is Mr. Costanza with a man in a cape?\nWell, it is good cape weather. Cool. Breezy." },
-      { show: 'seinfeld', by: 'Jerry and Seth', text: "But you were an executive. This is fast food.\nNot fast food. Good food, served quickly." },
-      { show: 'seinfeld', by: 'Mr. Kruger', text: "George? Check it out. Three times around, no feet." },
-      { show: 'seinfeld', by: 'Mr. Steinbrenner', text: "Big Stein wants an eggplant calzone. Must have one. Everybody out. Out." },
-      { show: 'seinfeld', by: 'Kramer', text: "I'm H.E. Pennypacker. I'm a wealthy industrialist and philanthropist and, uh, a bicyclist." },
-      { show: 'seinfeld', by: 'Bania', text: "Why do they call it Ovaltine? The mug is round. The jar is round. They should call it Roundtine." },
-      { show: 'seinfeld', by: 'Newman and Jerry', text: "I know how you feel. For I, too, have a woman for whom I pine.\nI thought we were talking about me." },
-      { show: 'seinfeld', by: 'Kramer', text: "Death Blow: When someone tries to blow you up, not because of who you are, but for different reasons altogether." },
-      { show: 'seinfeld', by: 'Frank and George Costanza', text: "Is this the group that goes around mutilating squirrels?\nNo, it's a regular religion." },
-      { show: 'seinfeld', by: 'Jerry and Kramer', text: "Well, you picked out a rooster.\nWell, that would explain Little Jerry's poor egg production." },
-      { show: 'seinfeld', by: 'George Costanza and Kramer', text: "Why is the mailman wearing a bucket?\nWell, it symbolizes our persecution.\nThen shouldn't you be wearing the bucket?" },
-      { show: 'seinfeld', by: 'Kramer', text: "I'm doing a coffee table book on coffee tables." },
-      { show: 'seinfeld', by: 'Kramer', text: "Oh, you may stray, but you'll always return to your dark master: the cocoa bean." },
-      { show: 'seinfeld', by: 'J. Peterman', text: "George, there's no time! Tell him your code! Shout out your code, man!" },
-      { show: 'seinfeld', by: 'Jerry and the locker room attendants', text: "Paul: Tell him to call us.\nDustin: Tell him Dustin says hello.\nJerry: All right, I gotta go.\nPaul: To see Ramon?" },
-      { show: 'seinfeld', by: 'Kramer and Jerry', text: "Hey, fatso! I got a 90 in biology.\nYou call me fatso one more time; you're going to be walking back." },
-      { show: 'seinfeld', by: 'Alton Benes and George Costanza', text: "Drivel.\nMaybe some parts.\nWhat parts?\nThe drivel parts." },
-      { show: 'seinfeld', by: 'Jerry and Alton Benes', text: "Oh, I turned my jacket inside out.\nWell, you look like a damn fool!" },
-      { show: 'seinfeld', by: 'Kramer and Jerry', text: "I could raise enough money to cure polio.\nI believe they've had a cure for polio for quite some time.\nPolio?" },
-      { show: 'seinfeld', by: 'Elaine and Carl', text: "You don't have any furniture?\nNo, I hate furniture. I can't look at it." },
-      { show: 'seinfeld', by: 'George Costanza and Jerry', text: "He uh... doesn't have any running water?\nI don't ask those kind of questions anymore." },
-      { show: 'seinfeld', by: 'Elaine and Kramer', text: "I've been trying to leave this group for 10 years. Vaya con dios.\nCon dios? Well, that's rude." },
-      { show: 'office', by: 'Michael', text: 'Cool, cool. Box it up.' },
-      { show: 'office', by: 'Michael', text: "I love inside jokes. I'd love to be a part of one someday." },
-      { show: 'office', by: 'Michael', text: 'This is an environment of welcoming and you should just get the hell out of here.' },
-      { show: 'office', by: 'Creed', text: "You're not real, man!" },
-      { show: 'office', by: 'Creed', text: "If I can't scuba, then what's this all been about? What am I working toward?" },
-      { show: 'office', by: 'Andy', text: 'Sorry I annoyed you with my friendship.' },
-      { show: 'office', by: 'Dwight and Stanley', text: "What's the ratio of Stanley Nickels to Schrute Bucks?\nThe same as the ratio of unicorns to leprechauns." },
-      { show: 'office', by: 'Creed', text: 'Nobody steals from Creed Bratton and gets away with it. The last person to do this disappeared. His name: Creed Bratton.' },
-      { show: 'office', by: 'Kevin', text: 'Why waste time say lot word when few word do trick?' },
-      { show: 'office', by: 'Andy', text: "I wish there was a way to know you're in the good old days before you've actually left them." },
-      { show: 'office', by: 'Creed', text: 'The only difference between me and a homeless man is this job. I will do whatever it takes to survive. Like I did when I was a homeless man.' },
-      { show: 'office', by: 'Creed', text: "You were in the parking lot earlier! That's how I know you." },
-      { show: 'office', by: 'Kelly', text: "You guys, I'm, like, really smart now. You don't even know. You could ask me, 'Kelly, what's the biggest company in the world?' And I'd be like, 'Blah blah blah, blah blah blah blah blah blah.' Giving you the exact right answer." },
-      { show: 'office', by: 'Kelly', text: "I talk a lot, so I've learned to just tune myself out." },
-      { show: 'office', by: 'Creed', text: "What is wrong with this woman? She's asking about stuff that's nobody's business. What do I do? Really, what do I do here? I should have written it down. Qua-something. Qua... Quar... Qual... Quabity. Quabity ashuance! No, no, no, no, but I'm getting close." },
-      { show: 'office', by: 'Creed', text: "Every week, I'm supposed to take four hours and do a quality spot-check at the paper mill. And of course the one year I blow it off, this happens." },
-      { show: 'office', by: 'Creed', text: "He has no wallet. I checked." },
-      { show: 'office', by: 'Kevin', text: "Wait. Alfredo's Pizza Café? Or Pizza by Alfredo?" },
-      { show: 'office', by: 'Angela', text: "I actually look forward to performance reviews. I did the youth beauty pageant circuit, and I enjoyed that quite a bit. I really enjoy being judged." },
-      { show: 'office', by: 'Kevin', text: "I do deserve a vacation. Sometimes Batman's got to take off his cape." },
-      { show: 'office', by: 'Dwight', text: "You drive. I got a car full of fox meat." },
-      { show: 'office', by: 'Michael', text: "I wish the windows weren't tinted so people could see us in here." },
-      { show: 'office', by: 'Dwight', text: "Trip Advisor is the lifeblood of the agrotourism industry. A couple of bad reviews there, you might as well close up shop. That's what took down the Stalk Inn. One of the cutest little asparagus farms you'll ever see." },
-      { show: 'office', by: 'Michael and Dwight', text: "Wait, where are the warehouse guys?\nI didn't think you needed them for this part.\nThat's the whole point, dummy.\nOkay, I'm on it! Attention blue collar workers!" },
-      { show: 'office', by: 'Dwight and Michael', text: "Depression? Isn't that just a fancy word for feeling bummed out?\nDwight, you ignorant slut." },
-      { show: 'office', by: 'Creed', text: "Oh, you're payin' way too much for your worms, man. Who's your worm guy?" },
-      { show: 'office', by: 'Creed', text: "When Pam gets Michael's old chair, I get Pam's old chair. Then I'll have two chairs. Only one to go." },
-      { show: 'office', by: 'Creed', text: "I've been involved in a number of cults, both as a leader and a follower. You have more fun as a follower, but you make more money as a leader." },
-      { show: 'office', by: 'Dwight', text: "I don't have a lot of experience with vampires, but I have hunted werewolves. I shot one once. But by the time I got to it, it had turned back into my neighbor's dog." },
-      { show: 'office', by: 'Michael', text: "I've always wanted to be in the witness protection program. Fresh start, no debts, no baggage. I've already got my name picked out, Lord Rupert Everton. I'm a shipping merchant who raises fancy dogs. That's the life." },
-      { show: 'office', by: 'Stanley', text: "I wake up every morning in a bed that's too small, drive my daughter to a school that's too expensive, and then I go to work to a job for which I get paid too little. But on Pretzel Day? Well, I like Pretzel Day." },
-      { show: 'office', by: 'Darryl and Michael', text: "How about the sales team is the sails?\nYes, Darryl, the sales department makes sales. Good." },
-      { show: 'office', by: 'Michael and Jim', text: "The Jamaicans don't have a word for 'impossible.'\nYep, it's English. It's impossible." },
-      { show: 'office', by: 'Holly and Stanley', text: "Can anyone think of examples of things that are over-the-line time wasters?\nThis meeting." },
-      { show: 'office', by: 'Dwight and Jim', text: "Who is Justice Beaver?\nHe's a crime fighting beaver." },
-      { show: 'office', by: 'Jim, Dwight and Pam', text: "Dwight, don't you need health insurance?\nDon't need it. Perfect immunity. I can raise and lower my cholesterol at will.\nWhy would you need to raise your cholesterol?\nSo I can lower it." },
-      { show: 'office', by: 'Michael and Dwight', text: "What's his name?\n...Crentist.\nYour dentist's name is Crentist... huh. Sounds a lot like dentist.\nMaybe that's why he became a dentist?" },
-      { show: 'office', by: 'Toby and Gabe', text: "Do you know her last name yet?\nToby, I'm gonna tell you her last name tomorrow because she's gonna be screaming it tonight.\nShe's going to be screaming her own last name?" }
-    ];
-
     const shows = {
       seinfeld: { name: 'Seinfeld', label: 'Guest check', title: 'A page about nothing.', note: "We're out of the page you ordered. This one's on the house:" },
       office: { name: 'The Office', label: 'Memo', title: 'This page is out of the office.', note: "It didn't say when it'll be back. It did leave a note:" }
